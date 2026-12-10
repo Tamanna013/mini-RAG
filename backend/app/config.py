@@ -57,3 +57,9 @@ class Settings(BaseSettings):
 @lru_cache(maxsize=1) # Why read or validate .env files on every HTTPS request when you can just cache it and improve time
 def get_settings()->Settings:
     return Settings() # This is the instance creation step where pydantic automatically loads settings once per process and raises a clear validation error if something's not right
+
+
+
+# Notes:
+# We could have used raw os.getenv or python-decouple or dynaconf instead of this Settings class + pydantic code, but since pydantic comes with FastAPI, we'd use that only
+# embedding model and embedding dim have no defaults here and are required fields. Why? Because Vector DB needs exact dimensions of the vectors it stores, so different embedding models have different vector size.
